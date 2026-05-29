@@ -1,0 +1,148 @@
+/* ── Reset & base ────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #273448;
+  --border: #334155;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+/* ── App wrapper ─────────────────────────────────────────────────── */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* ── Dashboard card ──────────────────────────────────────────────── */
+.dashboard {
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.dashboard-header {
+  text-align: center;
+}
+
+.dashboard-title {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #61dafb 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dashboard-subtitle {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Vote buttons ────────────────────────────────────────────────── */
+.vote-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem;
+}
+
+.vote-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1rem 0.75rem;
+  background: transparent;
+  border: 2px solid var(--accent-solid, var(--border));
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.vote-btn:hover {
+  background: color-mix(in srgb, var(--accent-solid, #fff) 12%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-solid, #fff) 20%, transparent);
+  transform: translateY(-2px);
+}
+
+.vote-btn:active {
+  transform: translateY(0);
+}
+
+.vote-btn-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.vote-btn-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── Total votes ─────────────────────────────────────────────────── */
+.total-votes {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.total-votes strong {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+/* ── Chart container ─────────────────────────────────────────────── */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: color-mix(in srgb, var(--bg) 60%, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+/* ── Responsive tweaks ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 1.5rem 1rem;
+  }
+
+  .vote-buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chart-container {
+    height: 240px;
+  }
+}
